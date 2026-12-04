@@ -1,7 +1,3 @@
-# GEMINI.md — redirect
+# GEMINI.md — Antigravity / Gemini entry point
 
-This file exists so Gemini CLI discovers project context on first run.
-
-**All project rules, conventions, build commands, and architectural notes live in [`CLAUDE.md`](CLAUDE.md).** That document is AI-agnostic despite the filename — the guidance applies whether you're using Claude, Gemini, Copilot, or any other assistant.
-
-Please read `CLAUDE.md` before making changes, then follow the patterns described there.
+Read [AGENTS.md](./AGENTS.md) first; it is the single contract for every agent in this repo. Open the per-device clone (`~/dev/mbii/mbii-foundry`), never a Synology Drive copy.

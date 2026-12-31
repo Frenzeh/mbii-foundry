@@ -88,9 +88,14 @@ See [update behavior and older-build upgrade instructions](USER_GUIDE.md#13-upda
 
 ## Development
 
+MBII Foundry is built with **Go + Fyne** (Wails migration on hold) and licensed
+under **Apache License 2.0** (see [LICENSE](LICENSE)). GitHub Actions runs
+multi-OS CI (`.github/workflows/ci.yml`: Linux, macOS universal, Windows) and
+tag-triggered release packaging/manifest signing (`.github/workflows/release.yml`
+to a draft GitHub Release); local macOS `.app` bundling and ad-hoc signing
+(`./build_app.sh`) run on macOS.
+
 - [Build, run, and contribute](CONTRIBUTING.md)
 - [Refresh embedded artwork](go_module/README.md#refresh-embedded-game-artwork)
 - [Verify or refresh engine snapshots and enum catalogs](go_module/README.md#verify-engine-backed-metadata)
 - [Configuration, credentials, and logs](USER_GUIDE.md#12-configuration-credentials-and-logs)
-
-Apache License 2.0. See [LICENSE](LICENSE).

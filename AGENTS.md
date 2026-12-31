@@ -4,7 +4,7 @@
 
 ## Start here (MBII fleet rules)
 
-1. Per-device clone at `~/dev/mbii/mbii-foundry` on every machine, never a Synology Drive copy. Source of truth: Gitea `mbii-gitea:moviebattles/mbii-foundry.git` (`gitea`); public face: GitHub `Frenzeh/mbii-foundry` (`origin`). Go + Fyne; builds and signing happen on the Mac only.
+1. Per-device clone at `~/dev/mbii/mbii-foundry` on every machine, never a Synology Drive copy. Source of truth: Gitea `mbii-gitea:moviebattles/mbii-foundry.git` (`gitea`); public face: GitHub `Frenzeh/mbii-foundry` (`origin`). License: **Apache-2.0** (`LICENSE`). Stack: **Go + Fyne** (Wails migration on hold). GitHub Actions runs multi-OS CI (`.github/workflows/ci.yml`: Linux, macOS universal, Windows) and tag-triggered release builds/signed manifests (`.github/workflows/release.yml` -> draft GitHub Release); local macOS `.app` bundling and ad-hoc signing (`./build_app.sh`) happen on MacBook.
 2. Identity: every commit is `Frenzy <57467287+Frenzeh@users.noreply.github.com>` (repo-local). MBII is the Frenzy/Frenzeh persona only; never the owner's personal account, name or email.
 3. Worktrees: only with `orca worktree create` (they land in `~/orca/workspaces/mbii-foundry/<name>`), never inside `~/dev`, `.claude/worktrees`, `~/.codex/worktrees` or `~/.gemini/antigravity/worktrees`; remove when merged.
 4. Conservative profile: commit and push only when the owner asks; never force-push. Report changed files, validation and suggested commands at handoff. Never print secrets.
@@ -30,7 +30,7 @@ MBII Foundry is a **standalone visual editor** for Movie Battles II (MBII) conte
 - Use **actual game icons** so users recognize what they're editing
 - Generate **valid, clean FA files** every time
 
-**Current Status**: Functional Fyne app. Wails migration PLANNED but ON HOLD.
+**Current Status**: Functional Go + Fyne desktop app (Apache-2.0 license). Wails migration PLANNED but ON HOLD.
 
 **Current Focus**: Complete toggle-based editing widgets and expand documentation.
 
@@ -156,10 +156,12 @@ MBCH
 }
 ```
 
-**⚠️ CRITICAL: MBCH files have an 8192 character limit.**
-- The tool MUST track character count
-- Warn users when approaching limit
-- Prevent saving files that exceed limit
+**⚠️ CRITICAL: Engine file and buffer size limits (`go_module/parsers/limits.go`, `mbtc_parser.go`):**
+- **`.mbch` total file limit:** `16,384` bytes (16 KiB — engine rejects files `>= 16384` bytes; `MBCHMaxFileBytes`).
+- **`ClassInfo` group buffer:** `8,192` bytes (`ClassInfoMaxBytes`; usable payload `<= 8,191` bytes).
+- **`WeaponInfo` group buffer:** `4,096` bytes (`WeaponInfoMaxBytes`); **`ForceInfo` / paired value:** `2,048` bytes (`ForceInfoMaxBytes`, `PairedValueMaxBytes`).
+- **`.mbtc` total file limit:** `4,096` bytes (4 KiB — engine rejects files `>= 4096` bytes, `bg_saga.c:3261`; `MBTCMaxFileBytes`).
+- The tool MUST track byte counts, warn users approaching limits, and block saves that meet or exceed engine rejection limits.
 
 Key fields:
 - `MBClass`: Base class enum
@@ -295,4 +297,4 @@ When adding enum documentation:
 
 ---
 
-*Last updated: December 2024*
+*Last updated: December 2026*
